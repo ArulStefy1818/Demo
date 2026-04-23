@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Page</title>
+<link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+<!-- Login Button -->
+<button class="login-btn" onclick="openLogin()">Login</button>
+
+<!-- Popup Login -->
+<div class="login-container" id="loginBox">
+
+  <div class="login-form">
+
+    <span class="close" onclick="closeLogin()">×</span>
+
+    <h2>Welcome Back</h2>
+    <p class="sub-text">Login to continue</p>
+
+    <!-- Message -->
+    <p id="msg"></p>
+
+    <!-- Inputs -->
+    <input type="email" id="email" placeholder="Email Address">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="goHome()">Sign In</button>
+
+    <p class="extra">
+      Don't have an account? <a href="Signup.html">Register</a>
+    </p>
+
+  </div>
+
+</div>
+
+<script src="Script.js"></script>
+</body>
+</html>

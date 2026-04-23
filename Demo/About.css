@@ -1,0 +1,130 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.about content{
+    flex: 1;
+}
+
+.about-hero {
+    background: linear-gradient(90deg, #0f172a, #1e3c72);
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.about-hero h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    animation: fadeDown 1s ease;
+}
+
+.about-hero p {
+    color:white;
+    font-size: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 1.5s ease forwards;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.about-section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: auto;
+    padding: 60px 20px;
+}
+
+.about-box {
+    background: linear-gradient(90deg, #87e5f8, rgb(197, 52, 74));
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    opacity: 0;
+}
+
+.about-box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    background: linear-gradient(135deg, #6abdf8, #ffffff);
+}
+
+/* 1st BOX: RIGHT → LEFT */
+.about-box:nth-child(1) {
+    animation: rightToLeft 1s ease forwards;
+    animation-delay: 0.3s;
+}
+
+/* 2nd BOX: LEFT → RIGHT */
+.about-box:nth-child(2) {
+    animation: leftToRight 1s ease forwards;
+    animation-delay: 0.8s;
+}
+
+/* 3rd BOX: RIGHT → LEFT */
+.about-box:nth-child(3) {
+    animation: rightToLeft 1s ease forwards;
+    animation-delay: 1.3s;
+}
+
+/* KEYFRAMES */
+@keyframes rightToLeft {
+    from {
+        transform: translateX(100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes leftToRight {
+    from {
+        transform: translateX(-100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* HOVER EFFECT */
+.about-box:hover {
+    transform: translateY(-10px);
+    transition: 0.3s;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .about-section {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .about-section {
+        grid-template-columns: 1fr;
+    }
+}
